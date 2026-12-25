@@ -1,0 +1,136 @@
+{
+  "language": "en",
+  "title": "Pad thai",
+  "servings": 2,
+  "prepMinutes": 10,
+  "cookMinutes": 10,
+  "components": [
+    {
+      "name": "",
+      "ingredients": [
+        {
+          "id": "i0_0",
+          "amount": 200,
+          "unit": "g",
+          "name": "rice noodles",
+          "prep": "",
+          "swappedFrom": null
+        },
+        {
+          "id": "i0_1",
+          "amount": 200,
+          "unit": "g",
+          "name": "firm tofu",
+          "prep": "",
+          "swappedFrom": "eggs"
+        },
+        {
+          "id": "i0_2",
+          "amount": 100,
+          "unit": "g",
+          "name": "oyster mushrooms",
+          "prep": "",
+          "swappedFrom": "prawns"
+        },
+        {
+          "id": "i0_3",
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "crushed peanuts",
+          "prep": "",
+          "swappedFrom": null
+        },
+        {
+          "id": "i0_4",
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "sesame oil",
+          "prep": "",
+          "swappedFrom": null
+        },
+        {
+          "id": "i0_5",
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "soy sauce",
+          "prep": "",
+          "swappedFrom": "fish sauce"
+        },
+        {
+          "id": "i0_6",
+          "amount": 1,
+          "unit": "piece",
+          "name": "lime",
+          "prep": "",
+          "swappedFrom": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": "Soak the noodles.",
+      "changed": false,
+      "uses": [
+        {
+          "ingredient": "i0_0",
+          "partial": null
+        }
+      ]
+    },
+    {
+      "text": "Fry the mushrooms and tofu.",
+      "changed": true,
+      "uses": [
+        {
+          "ingredient": "i0_1",
+          "partial": null
+        },
+        {
+          "ingredient": "i0_2",
+          "partial": null
+        }
+      ]
+    },
+    {
+      "text": "Add the sauce and noodles.",
+      "changed": false,
+      "uses": [
+        {
+          "ingredient": "i0_5",
+          "partial": null
+        }
+      ]
+    },
+    {
+      "text": "Top with peanuts and lime.",
+      "changed": false,
+      "uses": [
+        {
+          "ingredient": "i0_3",
+          "partial": null
+        },
+        {
+          "ingredient": "i0_6",
+          "partial": null
+        }
+      ]
+    }
+  ],
+  "swaps": [
+    {
+      "from": "eggs",
+      "to": "firm tofu"
+    },
+    {
+      "from": "prawns",
+      "to": "oyster mushrooms"
+    },
+    {
+      "from": "fish sauce",
+      "to": "soy sauce"
+    }
+  ],
+  "unfixed": [],
+  "notes": "Hand-written illustration: deliberately keeps the peanuts and the sesame oil, so the allergen scanner has something to find when those are chosen."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "veganiser",
+  "version": "0.1.0",
+  "description": "An agent skill, prompts, JSON schemas and a dependency-free allergen keyword scanner for veganising recipes in their own language.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./allergens": "./src/allergens.js" },
+  "files": ["src", "schemas", "skill", "examples"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "veganised-recipe.schema.json",
+  "title": "Veganised recipe",
+  "description": "The finished, merged result: the recipe in its own language with what changed. This is the shape the examples/ folders and the allergen scanner use.",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "servings": {
+      "type": "integer"
+    },
+    "prepMinutes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cookMinutes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "prep": {
+                  "type": "string"
+                },
+                "swappedFrom": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The original ingredient this one replaced, else null."
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "ingredients"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "changed": {
+            "type": "boolean"
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ingredient": {
+                  "type": "string",
+                  "description": "Id of an ingredient in this recipe."
+                },
+                "partial": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Share (0..1) of the ingredient the step uses, or null for all of it."
+                }
+              },
+              "required": [
+                "ingredient",
+                "partial"
+              ]
+            }
+          }
+        },
+        "required": [
+          "text",
+          "changed",
+          "uses"
+        ]
+      }
+    },
+    "swaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "null when the ingredient was left out."
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    "unfixed": {
+      "type": "array",
+      "description": "Check these yourself.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "flags": {
+            "type": "array",
+            "description": "Only on lines added by the allergen scanner.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "allergen": {
+                  "type": "string"
+                },
+                "level": {
+                  "enum": [
+                    "allergy",
+                    "avoid"
+                  ]
+                }
+              },
+              "required": [
+                "allergen",
+                "level"
+              ]
+            }
+          }
+        },
+        "required": [
+          "ingredient",
+          "note"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "language",
+    "title",
+    "servings",
+    "components",
+    "steps",
+    "swaps",
+    "unfixed"
+  ]
+}

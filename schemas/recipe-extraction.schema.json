@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recipe-extraction.schema.json",
+  "title": "Recipe extraction",
+  "description": "What a model returns when it reads free recipe text into structure (stage 1). Array size limits (at most 10 components, 60 ingredients per component, 60 steps, 10 uses per step) are described here in words and must be checked by your own code: they are deliberately not written as minItems/maxItems, see README 'Schema notes'.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short dish name, in the language of the recipe."
+    },
+    "servings": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "prepMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "cookMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "notes": {
+      "type": "string",
+      "description": "Short free text; empty when nothing to say."
+    },
+    "components": {
+      "type": "array",
+      "description": "Groups of ingredients (Filling, Sauce). One component with an empty name when the recipe has a single group.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "description": "Decimal amount; omit for 'to taste'."
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "g, kg, ml, l, tsp, tbsp, cup, piece, clove, can, slice, pinch, or empty."
+                },
+                "name": {
+                  "type": "string"
+                },
+                "prep": {
+                  "type": "string",
+                  "description": "Preparation note ('diced'), in the recipe's language; empty otherwise."
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "ingredients"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The action, imperative, as written in the recipe. One action per step is ideal."
+          },
+          "uses": {
+            "type": "array",
+            "description": "The ingredients this step adds or works on, as zero-based indexes into the components and ingredients arrays above. Empty when the step only works on what earlier steps made.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "componentIndex": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ingredientIndex": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "partial": {
+                  "type": "number",
+                  "description": "Share of the ingredient this step uses (0..1); omit for all of it. The shares of one ingredient across steps add up to 1."
+                }
+              },
+              "required": [
+                "componentIndex",
+                "ingredientIndex"
+              ]
+            }
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "servings",
+    "components",
+    "steps"
+  ]
+}

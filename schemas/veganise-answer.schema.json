@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "veganise-answer.schema.json",
+  "title": "Veganise answer",
+  "description": "What a model returns when it adapts an extracted recipe (stage 2). Ingredients and steps carry the ids they were given. Array size limits (at most 60 ingredients, 60 steps, 20 unfixed) are for your own code to check, not written as minItems/maxItems.",
+  "type": "object",
+  "properties": {
+    "ingredients": {
+      "type": "array",
+      "description": "EVERY ingredient the adapted recipe needs. Keep the original id for an ingredient that stays or is swapped in place (give the new name). Leave out one that is not needed. A new id (any short unique string) only for an EXTRA ingredient, with replaces set to the original id it takes the place of.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Short ingredient name in the SAME language as the recipe."
+          },
+          "amount": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "description": "g, kg, ml, l, tsp, tbsp, cup, piece, clove, can, slice, pinch, or empty."
+          },
+          "prep": {
+            "type": "string"
+          },
+          "replaces": {
+            "type": "string",
+            "description": "Only for a new id: the original ingredient id it takes the place of."
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "description": "ONLY the steps whose wording must change, by their original id, with the full new text.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ]
+      }
+    },
+    "unfixed": {
+      "type": "array",
+      "description": "Ingredients you could not find a good swap for: keep them as they are in ingredients and list them here with one short plain sentence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient"
+        ]
+      }
+    },
+    "language": {
+      "type": "string",
+      "description": "Language of the recipe as a two-letter ISO 639-1 code, e.g. en, tr, de."
+    }
+  },
+  "required": [
+    "ingredients",
+    "language"
+  ]
+}
