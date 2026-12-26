@@ -4,6 +4,10 @@ An agent skill, prompts, JSON schemas and a small allergen keyword scanner for t
 
 > **Honest limits.** The recipe is written by an AI model and can be wrong. The allergen scanner is a word list, not a food database. Nothing here is allergy, medical or dietary advice, and nothing here ever says a recipe is "safe" or "allergen-free". Read every label yourself. For a serious allergy, ask a qualified professional.
 
+## Try it online
+
+No setup needed: the hosted [Chorus recipe veganiser](https://joinchorus.web.app/veganise/) does this in the browser. It is part of [Chorus](https://joinchorus.web.app/), a home app for the people you live with.
+
 ## What is in the box
 
 | Path | What |
